@@ -5,6 +5,7 @@ import LightsCard from '../components/Lights'
 import LuminosityCard from '../components/Luminosity'
 import Scenes from '../components/Scenes'
 import { ClotheslineCard, WindowCard } from '../components/Servos'
+import EnergyCard from '../components/Energy'
 import Summary from '../components/Summary'
 
 const EMPTY_LAMPS = [1, 2, 3].map((n) => ({
@@ -40,6 +41,8 @@ export default function Dashboard({ status, history, range, onRange, scenes, bus
       </div>
 
       <LightsCard lamps={status?.lamps ?? EMPTY_LAMPS} busy={busy} offline={offline} actions={actions} now={now} />
+
+      <EnergyCard status={status} />
 
       <div className="row-1-1">
         <WindowCard status={status} busy={busy.window} offline={offline} actions={actions} now={now} />
