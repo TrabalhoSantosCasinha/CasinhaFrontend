@@ -144,8 +144,8 @@ export function ClotheslineCard({ status, busy, offline, actions, now }) {
       onCommand={actions.clothesline}
       hint={c?.state === 'extended' && dark && !c?.pending ? '🌙 Escureceu e o varal ainda está estendido.' : null}
       options={[
-        { cmd: 'extend', target: 'extended', label: 'Estender', icon: '➡️' },
         { cmd: 'retract', target: 'retracted', label: 'Recolher', icon: '⬅️' },
+        { cmd: 'extend', target: 'extended', label: 'Estender', icon: '➡️' },
       ]}
       art={<ClotheslineArt extended={c?.state === 'extended'} moving={!!c?.pending} lum={lum} />}
     />
