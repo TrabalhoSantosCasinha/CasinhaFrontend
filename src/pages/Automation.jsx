@@ -288,6 +288,129 @@ function ForecastSettings({ settings, status, onSave, now }) {
   )
 }
 
+const PRESENCE_SPEED_LABEL = { normal: 'Realista (4–15 min)', demo: 'Demonstração (8–15 s)' }
+
+function PresenceSettings({ settings, status, onSave, now }) {
+  const cfg = settings.presence
+  const p = status?.presence
+  const lamps = status?.lamps ?? [1, 2, 3].map((n) => ({ key: `lamp${n}`, name: `Luz ${n}` }))
+  const [draft, setDraft] = useState(() => ({ start: cfg?.start ?? '18:00', end: cfg?.end ?? '23:30' }))
+  const [saving, setSaving] = useState(false)
+  if (!cfg) return null
+  const dirty = draft.start !== cfg.start || draft.end !== cfg.end
+
+  const save = async (patch) => {
+    setSaving(true)
+    const ok = await onSave({ presence: patch })
+    setSaving(false)
+    return ok
+  }
+  const toggleLamp = (key) => {
+    const next = cfg.lamps.includes(key) ? cfg.lamps.filter((k) => k !== key) : [...cfg.lamps, key]
+    save({ lamps: next })
+  }
+
+  let live = 'Desligada.'
+  if (cfg.enabled) {
+    if (!cfg.lamps.length) live = 'Escolha pelo menos uma luz.'
+    else if (!p?.inWindow) live = `Fora do horário — começa às ${cfg.start}.`
+    else if (!status?.esp32?.online) live = 'No horário, mas o ESP32 está offline — aguardando.'
+    else if (p?.active) {
+      live = '🏠 Simulando alguém em casa'
+      if (p.lastAction) live += ` · ${p.lastAction.message} ${timeAgo(p.lastAction.time, now)}`
+      if (p.nextAt) {
+        const s = Math.max(0, Math.round((Date.parse(p.nextAt) - now) / 1000))
+        live += ` · próxima em ${s < 60 ? `${s} s` : `${Math.round(s / 60)} min`}`
+      }
+    } else live = 'Começando…'
+  }
+
+  return (
+    <section className={`card auto-hero ${cfg.enabled ? 'on' : ''}`}>
+      <div className="auto-hero-text">
+        <span className="card-icon big">🕵️</span>
+        <div>
+          <h2>Simular presença</h2>
+          <p className="muted">
+            Para quando a casa estiver vazia: dentro do horário escolhido, as luzes acendem e apagam em intervalos
+            aleatórios (no máximo 2 acesas ao mesmo tempo), como se alguém estivesse andando pela casa. No fim do horário,
+            as luzes que a simulação acendeu são apagadas.
+          </p>
+          <p className="small-text">
+            <strong>Agora:</strong> {live}
+          </p>
+
+          <div className="presence-times">
+            <label>
+              <span>Das</span>
+              <input
+                type="time"
+                value={draft.start}
+                onChange={(e) => setDraft((d) => ({ ...d, start: e.target.value }))}
+              />
+            </label>
+            <label>
+              <span>às</span>
+              <input type="time" value={draft.end} onChange={(e) => setDraft((d) => ({ ...d, end: e.target.value }))} />
+            </label>
+            {dirty && (
+              <button className="btn primary small" onClick={() => save(draft)} disabled={saving || !draft.start || !draft.end}>
+                {saving ? 'Salvando…' : 'Salvar horário'}
+              </button>
+            )}
+          </div>
+          <p className="muted small-text">Horário de Brasília. Início igual ao fim = o dia todo.</p>
+
+          <div className="presence-row">
+            <span>Ritmo</span>
+            <div className="segmented small" role="radiogroup" aria-label="Ritmo da simulação">
+              {Object.entries(PRESENCE_SPEED_LABEL).map(([k, label]) => (
+                <button
+                  key={k}
+                  role="radio"
+                  aria-checked={cfg.speed === k}
+                  className={cfg.speed === k ? 'active' : ''}
+                  onClick={() => cfg.speed !== k && save({ speed: k })}
+                  disabled={saving}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="presence-row">
+            <span>Luzes</span>
+            <div className="presence-lamps">
+              {lamps.map((l) => (
+                <label key={l.key} className={`presence-lamp ${cfg.lamps.includes(l.key) ? 'on' : ''}`}>
+                  <input
+                    type="checkbox"
+                    checked={cfg.lamps.includes(l.key)}
+                    onChange={() => toggleLamp(l.key)}
+                    disabled={saving}
+                  />
+                  💡 {l.name}
+                </label>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+      <button
+        className={`big-switch xl ${cfg.enabled ? 'on' : ''}`}
+        role="switch"
+        aria-checked={cfg.enabled}
+        onClick={() => save({ enabled: !cfg.enabled })}
+        disabled={saving}
+      >
+        <span className="big-switch-knob" />
+        <span className="big-switch-text">{cfg.enabled ? 'Ativa' : 'Desligada'}</span>
+      </button>
+    </section>
+  )
+}
+
 export default function Automation({ settings, status, onSave, now }) {
   const [draft, setDraft] = useState(() => structuredClone(settings.automation))
   const [saving, setSaving] = useState(false)
@@ -348,6 +471,7 @@ export default function Automation({ settings, status, onSave, now }) {
 
       <RainProtection settings={settings} status={status} onSave={onSave} now={now} />
       <ForecastSettings settings={settings} status={status} onSave={onSave} now={now} />
+      <PresenceSettings settings={settings} status={status} onSave={onSave} now={now} />
 
       <div className="auto-status card">
         <div className="auto-status-item">

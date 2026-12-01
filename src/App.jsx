@@ -150,6 +150,29 @@ function Shell() {
     clothesline: (cmd) => post('clothesline', `/clothesline/${cmd}`),
     scene: (s) => post(`scene-${s.id}`, `/scenes/${s.id}`),
     renameLamp: (key, name) => saveSettings({ lampNames: { [key]: name } }),
+    // cenas personalizadas: id null = criar
+    saveScene: async (id, draft) => {
+      try {
+        await api(id ? `/scenes/${id}` : '/scenes', { method: id ? 'PUT' : 'POST', body: draft })
+        setScenes(await api('/scenes'))
+        toast({ type: 'success', title: id ? 'Cena atualizada' : 'Cena criada', message: draft.name })
+        return true
+      } catch (e) {
+        toast({ type: 'error', title: 'Não foi possível salvar a cena', message: e.message })
+        return false
+      }
+    },
+    deleteScene: async (id) => {
+      try {
+        await api(`/scenes/${id}`, { method: 'DELETE' })
+        setScenes(await api('/scenes'))
+        toast({ type: 'success', title: 'Cena apagada' })
+        return true
+      } catch (e) {
+        toast({ type: 'error', title: 'Não foi possível apagar a cena', message: e.message })
+        return false
+      }
+    },
   }
 
   const offline = !!backendError || !status || status.fiware.status !== 'ok'

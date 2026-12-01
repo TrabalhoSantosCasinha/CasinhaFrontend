@@ -2361,3 +2361,176 @@ input[type='range'] {
     grid-template-columns: 1fr;
   }
 }
+
+/* ================================================================
+   Cenas personalizadas
+   ================================================================ */
+.scene-item {
+  position: relative;
+  display: flex;
+}
+
+.scene-item .scene-btn {
+  flex: 1;
+}
+
+.scene-edit {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  cursor: pointer;
+  font-size: 0.85rem;
+  line-height: 1;
+}
+
+.scene-edit:hover {
+  border-color: var(--accent);
+}
+
+.scene-custom {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--accent);
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  padding: 0 6px;
+}
+
+.scene-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  margin-bottom: 14px;
+  border-radius: 14px;
+  border: 1px dashed var(--accent);
+  background: var(--accent-soft);
+}
+
+.scene-editor h3 {
+  font-size: 1rem;
+}
+
+.scene-editor-name {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.scene-editor input,
+.presence-times input {
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+}
+
+.scene-editor-icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.scene-editor-icons button {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.scene-editor-icons button.active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.scene-editor-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.scene-editor .segmented {
+  background: var(--card);
+}
+
+.scene-editor .segmented button.active {
+  background: var(--accent);
+  color: #fff;
+}
+
+.scene-editor-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.scene-editor-actions .spacer {
+  flex: 1;
+}
+
+/* ================================================================
+   Simular presença
+   ================================================================ */
+.presence-times {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.presence-times label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.presence-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.presence-lamps {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.presence-lamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  font-weight: 600;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.presence-lamp.on {
+  border-color: var(--accent);
+  color: var(--accent);
+}

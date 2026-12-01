@@ -22,7 +22,15 @@ export default function Dashboard({ status, history, range, onRange, scenes, bus
     <div className="page">
       <Hints status={status} backendError={backendError} actions={actions} now={now} />
       <Summary status={status} now={now} goTo={goTo} />
-      <Scenes scenes={scenes} status={status} busy={busy} offline={offline} onRun={actions.scene} />
+      <Scenes
+        scenes={scenes}
+        status={status}
+        busy={busy}
+        offline={offline}
+        onRun={actions.scene}
+        onSave={actions.saveScene}
+        onDelete={actions.deleteScene}
+      />
       <ForecastCard status={status} now={now} goTo={goTo} />
 
       <div className="row-2-1">

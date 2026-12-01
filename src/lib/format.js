@@ -62,6 +62,7 @@ export const SOURCE_LABEL = {
   automation: 'Automação',
   test: 'Teste',
   device: 'ESP32',
+  presence: 'Presença',
 }
 
 export const COMMAND_LABEL = {
